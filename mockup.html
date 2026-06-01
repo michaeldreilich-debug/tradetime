@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>TradeTime – Mockup</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bg: #0a0a0b;
+      --surface: #111113;
+      --surface-2: #161619;
+      --border: #1f1f24;
+      --border-soft: #18181c;
+      --accent: #c9a96e;
+      --accent-soft: #8a7550;
+      --accent-glow: rgba(201, 169, 110, 0.12);
+      --text: #fafafa;
+      --text-2: #a1a1aa;
+      --muted: #52525a;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      background: #000;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      gap: 50px;
+      font-feature-settings: "ss01", "cv11";
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: -40px;
+      font-weight: 400;
+    }
+
+    .phone-row { display: flex; flex-wrap: wrap; gap: 50px; justify-content: center; }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      background:
+        radial-gradient(ellipse at top, rgba(201, 169, 110, 0.04), transparent 50%),
+        var(--bg);
+      border-radius: 48px;
+      border: 10px solid #0a0a0a;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04),
+        0 40px 100px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 30px;
+      background: #000;
+      border-radius: 18px;
+      z-index: 100;
+    }
+
+    .screen-label {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 16px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 64px 24px 100px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+    .header .week {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 1px solid var(--accent-soft);
+      border-radius: 6px;
+      background: var(--accent-glow);
+    }
+
+    /* Mode toggle - minimal */
+    .mode-toggle {
+      display: flex;
+      gap: 24px;
+      padding: 0 4px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 32px;
+    }
+    .mode-toggle button {
+      background: transparent;
+      border: 0;
+      padding: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+    .mode-toggle button.active {
+      color: var(--accent);
+    }
+    .mode-toggle button.active::after {
+      content: '';
+      position: absolute;
+      bottom: -21px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Kategorie - minimalistische Liste */
+    .cat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .categories {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 40px;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      transition: all 0.15s;
+    }
+    .cat.active {
+      background: var(--accent-glow);
+      border-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Timer - der Held des Screens */
+    .timer-section {
+      text-align: center;
+      padding: 28px 0 32px;
+      position: relative;
+    }
+    .timer-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .timer-section > * { position: relative; z-index: 1; }
+
+    .timer-display {
+      font-size: 76px;
+      font-weight: 200;
+      letter-spacing: -3.5px;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .timer-status {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .timer-status .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      margin-right: 10px;
+      vertical-align: middle;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      letter-spacing: -0.2px;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #d4b87a 0%, #b89559 100%);
+      color: #1a1408;
+      border-color: var(--accent-soft);
+      box-shadow:
+        0 0 24px var(--accent-glow),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row .btn { flex: 1; }
+
+    .note-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 14px;
+      margin-top: 12px;
+      font-family: inherit;
+    }
+    .note-input::placeholder { color: var(--muted); }
+
+    /* Stats - schlicht */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .stat {
+      background: var(--bg);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 30px;
+      font-weight: 300;
+      letter-spacing: -1px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .stat-value .unit {
+      font-size: 14px;
+      color: var(--accent);
+      margin-left: 2px;
+      font-weight: 400;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* Bottom Tab Bar – minimal */
+    .tab-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding: 12px 0 30px;
+    }
+    .tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .tab.active { color: var(--accent); }
+    .tab svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* Ziele */
+    .section-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 32px 0 16px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    .goal-item { margin-bottom: 24px; }
+    .goal-item:last-child { margin-bottom: 0; }
+    .goal-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .goal-label .name {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .goal-label .val {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .goal-bar {
+      height: 2px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .goal-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+      border-radius: 999px;
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+    .goal-fill.partial { background: linear-gradient(90deg, var(--accent-soft), var(--accent)); opacity: 0.7; }
+    .goal-fill.low { background: var(--accent-soft); opacity: 0.5; }
+
+    .goal-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .goal-card.featured {
+      background:
+        radial-gradient(ellipse at top right, var(--accent-glow), transparent 60%),
+        var(--surface);
+      border-color: var(--accent-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .goal-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .goal-featured-value {
+      font-size: 40px;
+      font-weight: 200;
+      letter-spacing: -2px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .goal-featured-value .accent {
+      color: var(--accent);
+    }
+    .goal-featured-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* History */
+    .history-item {
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .history-item:last-child { border-bottom: 0; }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .history-dot {
+      width: 4px;
+      height: 24px;
+      border-radius: 2px;
+      background: var(--text);
+    }
+    .history-dot.muted { background: var(--text-2); }
+    .history-dot.soft { background: var(--muted); }
+
+    .history-info .cat-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .history-info .meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      letter-spacing: 0.2px;
+    }
+    .history-time {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-header {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 28px 0 8px;
+    }
+    .day-header:first-child { margin-top: 4px; }
+
+    .legend {
+      max-width: 700px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 0 20px;
+      font-weight: 400;
+    }
+    .legend strong { color: var(--text); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">TradeTime</h1>
+  <p class="page-subtitle">Mockup V2 — clean & edel</p>
+
+  <div class="phone-row">
+
+    <!-- SCREEN 1: TIMER -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="app-content">
+          <div class="header">
+            <h1>Timer</h1>
+            <div class="week">KW 23</div>
+          </div>
+
+          <div class="mode-toggle">
+            <button class="active">Timer</button>
+            <button>Manuell</button>
+          </div>
+
+          <div class="cat-label">Kategorie</div>
+          <div class="categories">
+            <div class="cat active">Video</div>
+            <div class="cat">BIAS</div>
+            <div class="cat">Research</div>
+            <div class="cat">Live</div>
+            <div class="cat">Journal</div>
+            <div class="cat">Sonstiges</div>
+          </div>
+
+          <div class="timer-section">
+            <div class="timer-display">00:23:47</div>
+            <div class="timer-status"><span class="dot"></span>Läuft</div>
+            <div class="btn-row">
+              <button class="btn">Pause</button>
+              <button class="btn btn-primary">Stop</button>
+            </div>
+            <input class="note-input" placeholder="Notiz hinzufügen" value="Elliott Wave Tutorial">
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-value">4,2<span class="unit">h</span></div>
+              <div class="stat-label">Diese Woche</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">7</div>
+              <div class="stat-label">Sessions</div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab active">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 3h4"/></svg>
+            Timer
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V8m4 8V4m4 12v-6m4 6V10"/></svg>
+            Stats
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            Ziele
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+            Verlauf
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Timer</div>
+    </div>
+
+    <!-- SCREEN 2: ZIELE -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="app-content">
+          <div class="header">
+            <h1>Ziele</h1>
+            <div class="week">KW 23</div>
+          </div>
+
+          <div class="goal-card featured">
+            <div class="goal-featured-value"><span class="accent">4,2</span> <span style="color: var(--muted); font-size: 24px;">/ 10h</span></div>
+            <div class="goal-featured-label">Wochenziel · 42 %</div>
+            <div class="goal-bar"><div class="goal-fill partial" style="width: 42%"></div></div>
+          </div>
+
+          <div class="section-label">Pro Kategorie</div>
+
+          <div class="goal-card">
+            <div class="goal-item">
+              <div class="goal-label">
+                <span class="name">Video</span>
+                <span class="val">2,1 / 3h</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill" style="width: 70%"></div></div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-label">
+                <span class="name">Live</span>
+                <span class="val">1,5 / 4h</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill partial" style="width: 37%"></div></div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-label">
+                <span class="name">Research</span>
+                <span class="val">0,6 / 2h</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill low" style="width: 30%"></div></div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-label">
+                <span class="name">Journal</span>
+                <span class="val">0 / 1h</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill" style="width: 0%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 3h4"/></svg>
+            Timer
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V8m4 8V4m4 12v-6m4 6V10"/></svg>
+            Stats
+          </div>
+          <div class="tab active">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            Ziele
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+            Verlauf
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Ziele</div>
+    </div>
+
+    <!-- SCREEN 3: VERLAUF -->
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="app-content">
+          <div class="header">
+            <h1>Verlauf</h1>
+            <div class="week">Juni</div>
+          </div>
+
+          <div class="day-header">Heute · 01. Juni</div>
+          <div class="history-item">
+            <div class="history-left">
+              <div class="history-dot"></div>
+              <div class="history-info">
+                <div class="cat-name">Video</div>
+                <div class="meta">10:30 · Elliott Waves</div>
+              </div>
+            </div>
+            <div class="history-time">47 min</div>
+          </div>
+          <div class="history-item">
+            <div class="history-left">
+              <div class="history-dot muted"></div>
+              <div class="history-info">
+                <div class="cat-name">Research</div>
+                <div class="meta">09:15</div>
+              </div>
+            </div>
+            <div class="history-time">1 h 12</div>
+          </div>
+
+          <div class="day-header">Gestern · 31. Mai</div>
+          <div class="history-item">
+            <div class="history-left">
+              <div class="history-dot"></div>
+              <div class="history-info">
+                <div class="cat-name">Live</div>
+                <div class="meta">14:00 · NQ Session</div>
+              </div>
+            </div>
+            <div class="history-time">1 h 30</div>
+          </div>
+          <div class="history-item">
+            <div class="history-left">
+              <div class="history-dot soft"></div>
+              <div class="history-info">
+                <div class="cat-name">Journal</div>
+                <div class="meta">18:45</div>
+              </div>
+            </div>
+            <div class="history-time">25 min</div>
+          </div>
+
+          <div class="day-header">KW 22</div>
+          <div class="history-item">
+            <div class="history-left">
+              <div class="history-dot muted"></div>
+              <div class="history-info">
+                <div class="cat-name">8 Sessions</div>
+                <div class="meta">26.–30. Mai</div>
+              </div>
+            </div>
+            <div class="history-time">6 h 24</div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 3h4"/></svg>
+            Timer
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><path d="M3 20h18M6 16V8m4 8V4m4 12v-6m4 6V10"/></svg>
+            Stats
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+            Ziele
+          </div>
+          <div class="tab active">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+            Verlauf
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Verlauf</div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <strong>Gold-Akzent.</strong> Warmes, gedämpftes Champagner-Gold (#c9a96e) für Highlights —
+    Wochenchip, aktive Tabs, Timer-Status, Stop-Button, Fortschrittsbalken.<br>
+    Subtile Glow-Effekte, Gradient auf Timer-Zahl, Top-Light hinter dem Notch.<br>
+    Verlauf bleibt clean wie zuvor — der untere Bereich war ja schon perfekt.
+  </div>
+
+</body>
+</html>
